@@ -1,86 +1,246 @@
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+
 import api from "../services/api";
+
 
 function Login() {
 
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
+    const navigate = useNavigate();
 
-    const handleLogin = async (event) => {
+
+    const [formData, setFormData] = useState({
+
+        username: "",
+        password: ""
+
+    });
+
+
+    const [loading, setLoading] =
+        useState(false);
+
+
+    const handleChange = (event) => {
+
+        const {
+            name,
+            value
+        } = event.target;
+
+
+        setFormData((previous) => ({
+
+            ...previous,
+
+            [name]: value
+
+        }));
+    };
+
+
+    const handleSubmit = async (event) => {
+
         event.preventDefault();
+
+
+        setLoading(true);
+
 
         try {
 
             const response = await api.post(
+
                 "/auth/login",
+
                 {
-                    username: username,
-                    password: password
+
+                    username:
+                        formData.username.trim(),
+
+                    password:
+                        formData.password
+
                 }
+
             );
 
-            console.log(response.data);
+
+            const data =
+                response.data;
+
 
             localStorage.setItem(
+
                 "access_token",
-                response.data.access_token
+
+                data.access_token
+
             );
 
-            alert("Login successful");
+
+            navigate("/dashboard");
+
 
         } catch (error) {
 
-            console.error(error);
-
-            alert(
-                error.response?.data?.detail ||
-                "Login failed"
+            console.error(
+                "Login failed:",
+                error
             );
+
+
+            const detail =
+                error.response?.data?.detail;
+
+
+            if (Array.isArray(detail)) {
+
+                alert(
+
+                    detail
+                        .map(
+                            (item) =>
+                                item.msg
+                        )
+                        .join("\n")
+
+                );
+
+            } else {
+
+                alert(
+
+                    detail ||
+                    "Invalid username or password"
+
+                );
+            }
+
+
+        } finally {
+
+            setLoading(false);
         }
     };
 
 
     return (
-        <div>
 
-            <h1>Hospital Management System</h1>
+        <div className="auth-page">
 
-            <form onSubmit={handleLogin}>
+            <div className="auth-card">
 
-                <div>
-                    <label>Username</label>
 
-                    <input
-                        type="text"
-                        value={username}
-                        onChange={(event) =>
-                            setUsername(event.target.value)
-                        }
-                    />
+                {/* HEADER */}
+
+                <div className="auth-header">
+
+                    <h1>
+                        Hospital Management
+                    </h1>
+
+                    <p>
+                        Sign in to your account
+                    </p>
+
                 </div>
 
 
-                <div>
-                    <label>Password</label>
+                {/* FORM */}
 
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(event) =>
-                            setPassword(event.target.value)
-                        }
-                    />
+                <form
+                    onSubmit={handleSubmit}
+                    className="auth-form"
+                >
+
+
+                    {/* USERNAME */}
+
+                    <div className="form-group">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            value={
+                                formData.username
+                            }
+                            onChange={
+                                handleChange
+                            }
+                            placeholder="Enter username"
+                            required
+                        />
+
+                    </div>
+
+
+                    {/* PASSWORD */}
+
+                    <div className="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            value={
+                                formData.password
+                            }
+                            onChange={
+                                handleChange
+                            }
+                            placeholder="Enter password"
+                            required
+                        />
+
+                    </div>
+
+
+                    {/* LOGIN */}
+
+                    <button
+                        type="submit"
+                        className="primary-button auth-submit"
+                        disabled={loading}
+                    >
+
+                        {loading
+                            ? "Signing in..."
+                            : "Login"}
+
+                    </button>
+
+
+                </form>
+
+
+                {/* REGISTER */}
+
+                <div className="auth-footer">
+
+                    <span>
+                        Don't have an account?
+                    </span>
+
+                    <Link to="/register">
+                        Register
+                    </Link>
+
                 </div>
 
 
-                <button type="submit">
-                    Login
-                </button>
-
-            </form>
+            </div>
 
         </div>
     );
 }
+
 
 export default Login;

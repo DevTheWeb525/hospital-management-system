@@ -7,6 +7,7 @@ import {
 import Patients from "./pages/Patients";
 
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import AddPatient from "./pages/AddPatient";
 import PatientDetails from "./pages/PatientDetails";
@@ -37,7 +38,7 @@ import Prescriptions from "./pages/Prescriptions";
 import AddPrescription from "./pages/AddPrescription";
 import PrescriptionDetails from "./pages/PrescriptionDetails";
 import EditPrescription from "./pages/EditPrescription";
-
+import ProtectedRoute from "./components/ProtectedRoute";
 function Placeholder({ name }) {
 
     return (
@@ -58,154 +59,223 @@ function App() {
             <Routes>
 
                 <Route
-                    path="/"
+                    path="/login"
                     element={<Login />}
                 />
 
                 <Route
+                    path="/register"
+                    element={<Register />}
+                />
+
+                <Route
                     path="/dashboard"
-                    element={<Dashboard />}
+                    element={
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    }
                 />
 
                <Route
                     path="/patients"
-                    element={<Patients />}
+                    element={
+                    <ProtectedRoute>
+                        <Patients />
+                    </ProtectedRoute>
+                }
                 />
                 <Route
                     path="/patients/add"
-                    element={<AddPatient />}
+                    element={
+                    <ProtectedRoute>
+                        <AddPatient />
+                    </ProtectedRoute>
+                }
                 />
                 <Route
                     path="/doctors/:doctorId/edit"
-                    element={<EditDoctor />}
+                    element={
+                    <ProtectedRoute>
+                        <EditDoctor />
+                    </ProtectedRoute>
+                }
                 />
 
                 <Route
                     path="/doctors/:doctorId"
-                    element={<DoctorDetails />}
+                    element={
+                    <ProtectedRoute>
+                        <DoctorDetails />
+                    </ProtectedRoute>
+                }
                 />
                 <Route
                     path="/patients/:patientId/edit"
-                    element={<EditPatient />}
+                    element={
+                    <ProtectedRoute>
+                        <EditPatient />
+                    </ProtectedRoute>
+                }
                 />
                 <Route
                       path="/patients/:patientId"
-                      element={<PatientDetails />}
-                  />
-                
+                      element={
+                      <ProtectedRoute>
+                          <PatientDetails />
+                      </ProtectedRoute>
+                  }
+                />
 
                 <Route
                       path="/doctors"
-                      element={<Doctors />}
+                      element={
+                      <ProtectedRoute>
+                          <Doctors />
+                      </ProtectedRoute>
+                  }
                   />
                   <Route
                       path="/doctors/add"
-                      element={<AddDoctor />}
+                      element={
+                      <ProtectedRoute>
+                          <AddDoctor />
+                      </ProtectedRoute>
+                  }
                   />
 
                 <Route
                         path="/appointments"
-                        element={<Appointments />}
+                        element={
+                        <ProtectedRoute>
+                        <Appointments />
+                        </ProtectedRoute>
+                    }
                     />
                     <Route
                         path="/appointments/add"
-                        element={<AddAppointment />}
+                        element={
+                        <ProtectedRoute>
+                            <AddAppointment />
+                        </ProtectedRoute>}
                     />
 
                 <Route
                         path="/beds"
-                        element={<Beds />}
+                        element={
+                        <ProtectedRoute>
+                            <Beds />
+                        </ProtectedRoute>
+                    }
                     />
 
                 <Route
                     path="/beds/add"
-                    element={<AddBed />}
+                    element={
+                    <ProtectedRoute>
+                        <AddBed />
+                    </ProtectedRoute>
+                }
                 />    
 
                 <Route
                     path="/beds/:bedId/edit"
-                    element={<EditBed />}
+                    element={
+                    <ProtectedRoute>
+                        <EditBed />
+                    </ProtectedRoute>
+                }
                 />
 
                 <Route
                     path="/beds/:bedId"
-                    element={<BedDetails />}
+                    element={
+                    <ProtectedRoute>
+                        <BedDetails />
+                    </ProtectedRoute>
+                }
                 />
                 <Route
                     path="/emergencies"
-                    element={<EmergencyCases />}
+                    element={<ProtectedRoute>
+                            <EmergencyCases />
+                        </ProtectedRoute>}
                 />
 
                 <Route
                     path="/emergency/add"
-                    element={<AddEmergency />}
+                    element={
+                    <ProtectedRoute>
+                        <AddEmergency />
+                    </ProtectedRoute>
+                    }
                 />
 
                 <Route
                     path="/emergencies/:emergencyId/edit"
-                    element={<EditEmergency />}
+                    element={<ProtectedRoute><EditEmergency /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/emergencies/:emergencyId"
-                    element={<EmergencyDetails />}
+                    element={<ProtectedRoute><EmergencyDetails /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/admissions"
-                    element={<Admissions />}
+                    element={<ProtectedRoute><Admissions /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/admissions/add"
-                    element={<AddAdmission />}
+                    element={<ProtectedRoute><AddAdmission /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/admissions/:admissionId/edit"
-                    element={<EditAdmission />}
+                    element={<ProtectedRoute><EditAdmission /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/admissions/:admissionId"
-                    element={<AdmissionDetails />}
+                    element={<ProtectedRoute><AdmissionDetails /></ProtectedRoute>}
                 />
                 <Route
                     path="/billing"
-                    element={<Billing />}
+                    element={<ProtectedRoute><Billing /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/billing/add"
-                    element={<AddBill />}
+                    element={<ProtectedRoute><AddBill /></ProtectedRoute>}
                 />
                 <Route
                     path="/billing/:billId/edit"
-                    element={<EditBill />}
+                    element={<ProtectedRoute><EditBill /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/billing/:billId"
-                    element={<BillDetails />}
+                    element={<ProtectedRoute><BillDetails /></ProtectedRoute>}
                 />
                 <Route
                     path="/prescriptions"
-                    element={<Prescriptions />}
+                    element={<ProtectedRoute><Prescriptions /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/prescriptions/add"
-                    element={<AddPrescription />}
+                    element={<ProtectedRoute><AddPrescription /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/prescriptions/:prescriptionId/edit"
-                    element={<EditPrescription />}
+                    element={<ProtectedRoute><EditPrescription /></ProtectedRoute>}
                 />
 
                 <Route
                     path="/prescriptions/:prescriptionId"
-                    element={<PrescriptionDetails />}
+                    element={<ProtectedRoute><PrescriptionDetails /></ProtectedRoute>}
                 />
             </Routes>
 

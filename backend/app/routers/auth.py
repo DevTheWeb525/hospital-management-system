@@ -3,9 +3,9 @@ from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
 from app.database.models import User
-from app.security.dependencies import get_current_user
 
 from app.schemas.auth import (
+    RegisterRequest,
     LoginRequest,
     TokenResponse,
     UserResponse
@@ -29,20 +29,24 @@ router = APIRouter(
 )
 
 
+# ==========================================
+# REGISTER
+# ==========================================
 @router.post(
     "/register",
     response_model=UserResponse
 )
 def register(
-    username: str,
-    email: str,
-    password: str,
-    role: str,
+    register_data: RegisterRequest,
     db: Session = Depends(get_db)
 ):
+
     existing_user = (
         db.query(User)
-        .filter(User.username == username)
+        .filter(
+            User.username ==
+            register_data.username
+        )
         .first()
     )
 
@@ -52,9 +56,13 @@ def register(
             detail="Username already exists"
         )
 
+
     existing_email = (
         db.query(User)
-        .filter(User.email == email)
+        .filter(
+            User.email ==
+            register_data.email
+        )
         .first()
     )
 
@@ -64,24 +72,28 @@ def register(
             detail="Email already exists"
         )
 
+
     allowed_roles = {
-        "ADMIN",
         "DOCTOR",
         "RECEPTIONIST"
     }
 
-    if role not in allowed_roles:
+    if register_data.role not in allowed_roles:
         raise HTTPException(
             status_code=400,
             detail="Invalid role"
         )
 
+
     new_user = User(
-        username=username,
-        email=email,
-        password_hash=hash_password(password),
-        role=role
+        username=register_data.username,
+        email=register_data.email,
+        password_hash=hash_password(
+            register_data.password
+        ),
+        role=register_data.role
     )
+
 
     db.add(new_user)
     db.commit()
@@ -89,6 +101,10 @@ def register(
 
     return new_user
 
+
+# ==========================================
+# LOGIN
+# ==========================================
 
 @router.post(
     "/login",
@@ -98,9 +114,13 @@ def login(
     login_data: LoginRequest,
     db: Session = Depends(get_db)
 ):
+
     user = (
         db.query(User)
-        .filter(User.username == login_data.username)
+        .filter(
+            User.username ==
+            login_data.username
+        )
         .first()
     )
 
@@ -136,16 +156,36 @@ def login(
         "token_type": "bearer"
     }
 
+
+# ==========================================
+# CURRENT USER
+# ==========================================
+
 @router.get("/me")
 def get_my_profile(
     current_user=Depends(get_current_user)
 ):
+
     return {
-        "user_id": current_user.user_id,
-        "username": current_user.username,
-        "email": current_user.email,
-        "role": current_user.role
+
+        "user_id":
+            current_user.user_id,
+
+        "username":
+            current_user.username,
+
+        "email":
+            current_user.email,
+
+        "role":
+            current_user.role
+
     }
+
+
+# ==========================================
+# ADMIN TEST
+# ==========================================
 
 @router.get("/admin-test")
 def admin_test(
@@ -153,7 +193,13 @@ def admin_test(
         require_role("ADMIN")
     )
 ):
+
     return {
-        "message": "Welcome Admin",
-        "username": current_user.username
-    }    
+
+        "message":
+            "Welcome Admin",
+
+        "username":
+            current_user.username
+
+    }

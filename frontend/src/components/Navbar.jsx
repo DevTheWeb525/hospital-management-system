@@ -2,11 +2,16 @@ function Navbar() {
 
     const handleLogout = () => {
 
-        localStorage.removeItem(
-            "access_token"
-        );
+    localStorage.removeItem(
+        "access_token"
+    );
 
-        window.location.href = "/";
+    localStorage.removeItem(
+        "user"
+    );
+
+    window.location.href =
+        "/login";
     };
 
 
@@ -18,9 +23,10 @@ function Navbar() {
                 <p>Overview of hospital operations</p>
             </div>
 
+
             <button
-                className="logout-button"
                 onClick={handleLogout}
+                className="logout-button"
             >
                 Logout
             </button>
